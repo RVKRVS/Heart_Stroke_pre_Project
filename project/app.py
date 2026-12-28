@@ -139,12 +139,22 @@ section[data-testid="stSidebar"] {
 
 
 # ---------------- LOAD MODEL ----------------
+
+from pathlib import Path
+
+# Get the directory where app.py is located
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_resource
 def load_files():
-    model = joblib.load("KNN_heart.pkl")
-    scaler = joblib.load("scaler.pkl")
-    columns = joblib.load("columns.pkl")
-    return model, scaler, columns
+
+    model = joblib.load(BASE_DIR / "KNN_heart.pkl")
+
+    scaler = joblib.load(BASE_DIR / "scaler.pkl")
+
+    expected_columns = joblib.load(BASE_DIR / "columns.pkl")
+
+    return model, scaler, expected_columns
 
 
 model, scaler, expected_columns = load_files()
